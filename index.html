@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Última Ruta: sobrevive a la noche, defiende la parada y abre camino entre los infectados.">
+  <title>Última Ruta — Noche de los Caídos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="Juego de supervivencia cenital"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar" id="topbar">
+      <div class="brand"><span class="brand-mark">UR</span><div><span class="eyebrow">NOCHE DE LOS CAÍDOS</span><strong>ÚLTIMA RUTA</strong></div></div>
+      <div class="top-actions"><div class="route-chip"><span class="live-dot"></span><span id="zoneName">LA PARADA</span></div><button class="icon-btn" id="pauseBtn" aria-label="Pausar partida">Ⅱ</button></div>
+    </header>
+    <section class="hud" id="hud" aria-live="polite">
+      <div class="hud-stat wave-card"><span class="hud-label">OLEADA</span><strong id="waveValue">01</strong><span class="wave-caption" id="waveCaption">PREPÁRATE</span></div>
+      <div class="hud-stat score-card"><span class="hud-label">PUNTOS</span><strong id="scoreValue">000000</strong><div class="mini-bar"><i id="waveProgress"></i></div></div>
+      <div class="hud-stat ammo-card"><div><span class="hud-label">MUNICIÓN</span><strong id="ammoValue">12 <small>/ 60</small></strong></div><span class="ammo-icon">▰</span></div>
+    </section>
+    <div class="status-row" id="statusRow"><div class="health-wrap"><span class="health-cross">✚</span><div class="health-track"><i id="healthBar"></i></div><strong id="healthValue">100</strong></div><div class="hint" id="hintText">MANTÉN PULSADO PARA DISPARAR</div></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <section class="overlay intro-overlay" id="introOverlay">
+      <div class="intro-content">
+        <div class="season-tag"><span></span> CONDADO DE SAN ISIDRO · 03:17 AM</div>
+        <p class="intro-kicker">EL ÚLTIMO AUTOBÚS YA SE FUE</p>
+        <h1>NO HAY<br><em>OTRA PARADA.</em></h1>
+        <p class="intro-copy">La carretera está perdida. Aguanta la noche, recoge suministros y no dejes que te rodeen.</p>
+        <button class="primary-btn" id="startBtn"><span>EMPEZAR A SOBREVIVIR</span><b>→</b></button>
+        <div class="control-note"><span>⌨ WASD / FLECHAS</span><i>·</i><span>R RECARGAR</span><i>·</i><span>ESPACIO DISPARAR</span></div>
+        <span class="intro-version">SUPERVIVENCIA · MODO INDIVIDUAL</span>
+      </div>
+      <div class="intro-art"><div class="sun-haze"></div><div class="intro-bus"><span></span></div><div class="intro-road"></div><div class="intro-silhouette s1"></div><div class="intro-silhouette s2"></div><div class="art-label">RUTA 09 <span>—</span> SAN ISIDRO</div></div>
+    </section>
+    <section class="overlay pause-overlay hidden" id="pauseOverlay"><div class="modal-card"><span class="modal-kicker">RESPIRA. ESCUCHA.</span><h2>PAUSA</h2><p>La noche no espera, pero tú sí puedes.</p><button class="primary-btn" id="resumeBtn"><span>VOLVER A LA PARTIDA</span><b>→</b></button><button class="text-btn" id="restartBtn">REINICIAR DESDE EL PRINCIPIO</button></div></section>
+    <section class="overlay gameover-overlay hidden" id="gameoverOverlay"><div class="modal-card"><span class="modal-kicker">LA CARRETERA SE QUEDÓ EN SILENCIO</span><h2>FIN DEL<br><em>CAMINO.</em></h2><p id="finalStats">Llegaste hasta la oleada 1.</p><button class="primary-btn" id="againBtn"><span>INTENTAR DE NUEVO</span><b>↻</b></button></div></section>
+
+    <div class="touch-controls" id="touchControls">
+      <div class="stick-zone" id="stickZone" aria-label="Joystick de movimiento"><div class="stick-ring"><div class="stick-knob" id="stickKnob"></div></div><span>MOVER</span></div>
+      <div class="touch-actions"><button class="action-btn reload-btn" id="reloadBtn" aria-label="Recargar"><span>↻</span><small>RECARGAR</small></button><button class="action-btn fire-btn" id="fireBtn" aria-label="Disparar"><span>✦</span><small>DISPARAR</small></button></div>
+    </div>
+    <div class="desktop-help" id="desktopHelp">WASD mover <span>·</span> ESPACIO disparar <span>·</span> R recargar</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
